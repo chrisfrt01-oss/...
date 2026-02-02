@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<title>Η ΤΕΡΑΣΤΙΑ ΑΓΑΠΗ ΤΟΥ ΧΑΣΑΠΗ</title>
+<style>
+/* --- Body & Background --- */
+body {
+    margin:0;
+    font-family:'Comic Sans MS', cursive;
+    background: linear-gradient(90deg, #ff0066, #ffcc00, #66ff66, #00ccff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color:white;
+    overflow-x:hidden;
+}
+@keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* --- Loading Screen --- */
+#loading {
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:black;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    font-size:40px;
+    z-index:9999;
+}
+
+/* --- Titles --- */
+h1,h2,h3 {
+    text-shadow:2px 2px 5px black;
+    animation: shake 0.3s infinite;
+}
+@keyframes shake {
+    0% { transform: translate(3px,3px) rotate(0deg);}
+    25% { transform: translate(-3px,-3px) rotate(-2deg);}
+    50% { transform: translate(3px,-3px) rotate(2deg);}
+    75% { transform: translate(-3px,3px) rotate(-1deg);}
+    100% { transform: translate(3px,3px) rotate(0deg);}
+}
+
+/* --- Navigation Menu --- */
+nav {
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    background: rgba(0,0,0,0.5);
+    display:flex;
+    justify-content:center;
+    padding:10px;
+    z-index:1000;
+}
+nav a {
+    color:white;
+    margin:0 15px;
+    text-decoration:none;
+    font-size:20px;
+    font-weight:bold;
+}
+nav a:hover {
+    color:yellow;
+}
+
+/* --- Sections --- */
+section {
+    min-height:100vh;
+    padding:120px 20px 50px 20px;
+    box-sizing:border-box;
+}
+
+/* --- Story Boxes --- */
+.story {
+    background: rgba(0,0,0,0.4);
+    border-radius:20px;
+    padding:20px;
+    margin:20px auto;
+    width:80%;
+    font-size:22px;
+}
+
+/* --- Buttons --- */
+button {
+    font-size:22px;
+    padding:15px 30px;
+    margin-top:30px;
+    background:yellow;
+    color:black;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    box-shadow:2px 2px 10px black;
+}
+
+/* --- Flashing Text --- */
+.flash {
+    animation: flashText 1s infinite;
+}
+@keyframes flashText {
+    0%,100%{color:yellow;}
+    50%{color:red;}
+}
+
+/* --- Falling Objects --- */
+.falling {
+    position:absolute;
+    font-size:30px;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    0% { top:-50px; }
+    100% { top:100vh; }
+}
+
+/* --- Mini Game Area --- */
+#minigame {
+    text-align:center;
+    margin-top:50px;
+}
+
+/* --- Scroll Hint --- */
+#scrollHint {
+    position:fixed;
+    bottom:10px;
+    width:100%;
+    font-size:18px;
+    text-align:center;
+    animation: bounce 1s infinite;
+}
+@keyframes bounce {
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+</style>
+</head>
+<body>
+
+<!-- 🔒 Password Gate -->
+<div id="passwordGate" style="
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:black;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:100000;
+font-size:30px;
+text-align:center;">
+    <p>🔒 Για να μπεις στο site βάλε κωδικό</p>
+    <input type="password" id="passInput" placeholder="Κωδικός..." style="padding:10px;font-size:20px;">
+    <button onclick="checkPass()" style="margin-top:20px;font-size:20px;padding:10px 20px;">Είσοδος</button>
+</div>
+
+<!-- Loading Screen -->
+<div id="loading">
+    🔄 ΦΟΡΤΩΣΗ ΑΓΑΠΗΣ ΧΑΣΑΠΗ...
+    <small>ΜΗΝ ΚΛΕΙΣΕΙΣ ΤΟ ΠΑΡΑΘΥΡΟ, ΠΕΡΙΜΕΝΕ ΚΛΑΝΕΙ Ο ΧΑΣΑΠΗΣ ΚΑΙ ΞΕΚΙΝΑΜΕ!</small>
+</div>
+
+<!-- Navigation Menu -->
+<nav>
+    <a href="#intro">Αρχή</a>
+    <a href="#souvlaki">Σουβλατζίδικο</a>
+    <a href="#firstlook">Η Πρώτη κλανιά</a>
+    <a href="#chase">💡TIP</a>
+    <a href="#dance">Η μαλακιά</a>
+    <a href="#final">Η Τελική Αγκαλιά</a>
+</nav>
+
+<!-- Scroll Hint -->
+<div id="scrollHint">⬇ Κάτω για περισσότερη αγάπη ⬇</div>
+
+<!-- Sections -->
+<section id="intro">
+    <h1>💘 Η ΤΕΡΑΣΤΙΑ ΑΓΑΠΗ ΤΟΥ ΧΑΣΑΠΗ 💘</h1>
+    <div class="story">
+        Καλωσήρθατε στο site που παιρνει απο κόλο τον χασάπη
+        και την αγάπη τησ ζωής του!
+    </div>
+</section>
+
+<section id="souvlaki">
+    <h2>🍢 Το Σουβλατζίδικο</h2>
+    <div class="story">
+        Η Αθηνά καθόταν ήσυχη σε μια γωνιά του σουβλατζίδικου, όταν ο Χασάπης εμφανίστηκε και χωρίς να το καταλάβει <span class="flash">έφαγε όλο το μενού επειδή ειναι χοντρός</span>! 
+        Οι γύροι εξαφανίστηκαν και ολοι κατουρούσαν και χύναν με φρέσκα χύσια τον χασάπη στα μούτρα
+    </div>
+    <button onclick="alert('😂 Ο Χασάπης μόλις έφαγε το τελευταίο σουβλάκι!')">Πατήστε για γύρο</button>
+</section>
+
+<section id="firstpoop">
+    <h2>💨 Η Πρώτη κλανιά</h2>
+    <div class="story">
+        Η Αθηνά κοίταξε τον Χασάπη και γέλασε τόσο πολύ που ένα gyro έπεσε από το τραπέζι. 
+        Ο Χασάπης προσπάθησε να το πιάσει, αλλά σφήχτικε και έκλασε 
+        η Αθηνά μύρισε την κλανιά και της άρεσε και έτσι άρχισε η φιλία!
+    </div>
+</section>
+
+<section id="chase">
+    <h2>💡TIP</h2>
+    <div class="story">
+        💡TIP: Ο Χασάπης ειναι ερωτιάρης και πολύ μεγαλος γαμιάς
+    </div>
+</section>
+
+<section id="dance">
+    <h2>🕺 Η μαλακια του Χασάπη</h2>
+    <div class="story">
+        Όταν τελείωσαν οι γύροι, ξεκίνησε diddy party. 
+        Ο Χασάπης χόρευε και μετά βάρεσε τρελή μαλακία 
+        με αποτέλεσμα να κάνει μπάνιο την αθηνά
+    </div>
+</section>
+
+<section id="final">
+    <h2>💞 Η Τελική Αγκαλιά</h2>
+    <div class="story">
+        Στο τέλος της ημέρας, η Αθηνά και ο Χασάπης κάθισαν μαζί. 
+        η αθηνά έκατσε πάνω στον χασάπη και του πονούσε 
+        το τεράστιο λιλι του!
+    </div>
+    <div id="minigame">
+        <p>Μικρό παιχνίδι: Πάτησε το γύρο πριν τον φάει ο Χασάπης!</p>
+        <button onclick="alert('🏆 Μπράβο! Τον έπιασες πριν φάει τον γύρο!')">Πιάσε τον γύρο!</button>
+    </div>
+</section>
+
+<!-- Audio -->
+<audio id="sound" loop>
+    <source src="https://www.myinstants.com/media/sounds/trololo.mp3" type="audio/mpeg">
+</audio>
+
+<!-- =================== Trol Bear Section =================== -->
+<section id="bearLove" style="position:relative; min-height:300px; background:rgba(0,0,0,0.6); margin-top:50px; text-align:center; padding:50px 20px; border-radius:20px;">
+    <h2>🐻 Πεσβιδάκι Αγάπης</h2>
+    <p>Ο Χασάπης αγαπάει την Αθηνά; <span class="flash">Δες το αρκουδάκι!</span></p>
+    <div id="bear" style="font-size:80px; cursor:pointer;">🐻❤️</div>
+    <div style="margin-top:20px;">
+        <button id="yesBtn" style="font-size:24px; padding:10px 20px;">Ναι</button>
+        <button id="noBtn" style="font-size:24px; padding:10px 20px; position:absolute;">Όχι</button>
+    </div>
+</section>
+
+<!-- Canvas για πυροτεχνήματα -->
+<canvas id="confetti" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none;"></canvas>
+
+<script>
+// ---- Fake Loading ----
+setTimeout(()=>{
+    document.getElementById("loading").style.display="none";
+    document.getElementById("sound").play();
+    startFalling("💖",150,20,60);
+    startFalling("🥙",250,25,55);
+    startFalling("⭐",200,15,35);
+    startFalling("😂",300,20,50);
+    popupSpam();
+},3000);
+
+// ---- Falling Objects ----
+function startFalling(symbol,interval,minSize,maxSize){
+    setInterval(()=>{
+        let f = document.createElement("div");
+        f.className="falling";
+        f.innerText=symbol;
+        f.style.left=Math.random()*100+"vw";
+        f.style.fontSize=(minSize+Math.random()*(maxSize-minSize))+"px";
+        f.style.animationDuration=(3+Math.random()*4)+"s";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),7000);
+    },interval);
+}
+
+// ---- Popups ----
+function popupSpam(){
+    setInterval(()=>{
+        let messages=[
+
+            "💃 Diddy Party του Χασάπη σε εξέλιξη!"
+        ];
+        alert(messages[Math.floor(Math.random()*messages.length)]);
+    },20000);
+}
+
+// ---- Prevent Exit ----
+window.onbeforeunload=function(){
+    return "Δεν μπορείς να φύγεις! Η αγάπη του Χασάπη σε περιμένει!";
+};
+
+// 🔐 Password Check
+function checkPass(){
+    const pass = document.getElementById("passInput").value;
+    if(pass === "xasaphs200"){
+        document.getElementById("passwordGate").style.display="none";
+    }else{
+        alert("❌ Λάθος κωδικός!");
+    }
+}
+
+// ---- Κουμπί ΝΑΙ: πυροτεχνήματα ----
+const yesBtn = document.getElementById('yesBtn');
+const confettiCanvas = document.getElementById('confetti');
+const ctx = confettiCanvas.getContext('2d');
+confettiCanvas.width = window.innerWidth;
+confettiCanvas.height = window.innerHeight;
+
+function createConfetti(){
+    const confettiPieces = [];
+    for(let i=0;i<150;i++){
+        confettiPieces.push({
+            x:Math.random()*window.innerWidth,
+            y:Math.random()*window.innerHeight - window.innerHeight,
+            r:Math.random()*6+4,
+            d:Math.random()*50+5,
+            color:`hsl(${Math.random()*360},100%,50%)`,
+            tilt:Math.random()*10-10,
+            tiltAngleIncrement:Math.random()*0.07+0.05
+        });
+    }
+    return confettiPieces;
+}
+
+function drawConfetti(pieces){
+    ctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+    for(let i=0;i<pieces.length;i++){
+        let p=pieces[i];
+        ctx.beginPath();
+        ctx.lineWidth=p.r/2;
+        ctx.strokeStyle=p.color;
+        ctx.moveTo(p.x + p.tilt + p.r/4, p.y);
+        ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r/4);
+        ctx.stroke();
+    }
+}
+
+function updateConfetti(pieces){
+    for(let i=0;i<pieces.length;i++){
+        let p=pieces[i];
+        p.tiltAngle += p.tiltAngleIncrement;
+        p.y += (Math.cos(p.d)+3+p.r/2)/2;
+        p.tilt = Math.sin(p.tiltAngle)*15;
+        if(p.y>window.innerHeight){p.y=-10; p.x=Math.random()*window.innerWidth;}
+    }
+}
+
+yesBtn.addEventListener('click', ()=>{
+    const confettiPieces = createConfetti();
+    let confettiInterval = setInterval(()=>{
+        drawConfetti(confettiPieces);
+        updateConfetti(confettiPieces);
+    },16);
+
+    setTimeout(()=>{
+        clearInterval(confettiInterval);
+        ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+        alert('💘 Ο ΧΑΣΑΠΗΣ ΑΓΑΠΑΕΙ ΤΗΝ ΑΘΗΝΑ!');
+    },5000);
+});
+
+// ---- Κουμπί ΟΧΙ: τρέχει μακριά ----
+const noBtn = document.getElementById('noBtn');
+noBtn.style.top = '220px';
+noBtn.style.left = '50%';
+noBtn.style.transform = 'translateX(-50%)';
+noBtn.addEventListener('mouseenter', ()=>{
+    const x = Math.random()*(window.innerWidth-100);
+    const y = Math.random()*(window.innerHeight-100);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+});
+
+noBtn.addEventListener('click',(e)=>{
+    e.preventDefault();
+    alert('😂 Τι λες τώρα; δεν μπορείς να πεις ΟΧΙ!');
+});
+</script>
+
+<!-- 🏷️ Footer -->
+<div style="text-align:center;color:white;margin:40px 0;font-size:14px;">
+Build by xristos01 All rights reserved.
+</div>
+
+</body>
+</html>
